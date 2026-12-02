@@ -34,7 +34,14 @@ def test_simple_chain():
 
 
 def test_matching_uses_each_endpoint_once():
-    edges = [("l1", "b1"), ("l1", "b2"), ("l2", "b1"), ("l2", "b2"), ("l3", "b2")]
+    # 3 lids and 3 bodies: a size-3 matching exists; the result must still use
+    # every endpoint at most once.  (The archived fixture only declared b1/b2,
+    # making the asserted size 3 impossible for a bipartite matching.)
+    edges = [
+        ("l1", "b1"), ("l1", "b2"),
+        ("l2", "b1"), ("l2", "b2"),
+        ("l3", "b2"), ("l3", "b3"),
+    ]
     pairs = maximum_matching(edges)
     assert len(pairs) == 3
     assert_valid_matching(pairs)
